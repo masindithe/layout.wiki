@@ -118,13 +118,13 @@ Styles are applied inside a component before a new *component* or *content* begi
 		end row 2
 	end section
 	`
-	## Widths and Heights
-		
-		- Widths ands heights are always equal unless both specified
-		- They use the percentage of the page size unless px is specified *50px width*
-		- Using width and height style on the section only sets with width and height of the section 
-			- Speciying "on cells" will set the width on all the cells of the table within the rows and columns
-			- *row width is not cell width*
+## Widths and Heights
+	
+	- Widths ands heights are always equal unless both specified
+	- They use the percentage of the page size unless px is specified *50px width*
+	- Using width and height style on the section only sets with width and height of the section 
+		- Speciying "on cells" will set the width on all the cells of the table within the rows and columns
+		- *row width is not cell width*
 	
 
 ## Invisible Components
@@ -151,15 +151,15 @@ The reuse component can store any components and styles within itself and can be
 		end section
 	end layout
 	`
+
+The reuse component is not displayed, but all of its content is copied over where it reused.
+Note the difference between using a content type e.g. use image compared to using a reusable component created by you: reuse #mycode
+
+## reuse with value labels
+
+	- The #mycode is the label for your reuse component, but within itself, it can use value labels using the @symbol
+	- After the reuse label, you add "with" followed by as many value labels 
 	
-	The reuse component is not displayed, but all of its content is copied over where it reused.
-	Note the difference between using a content type e.g. use image compared to using a reusable component created by you: reuse #mycode
-	
-	## reuse with value labels
-	
-		- The #mycode is the label for your reuse component, but within itself, it can use value labels using the @symbol
-		- After the reuse label, you add "with" followed by as many value labels 
-		
 		`
 		begin reuse #makename with @columnNo @myname @mysurname
 			begin column @columnNo
@@ -178,20 +178,21 @@ The reuse component can store any components and styles within itself and can be
 		end layout
 		`
 		
-		- The above code will replace "reuse #makename 1 John Doe" with:
+- The above code will replace "reuse #makename 1 John Doe" with:
+
+	`
+	begin column 1
+		use text
+		value John Doe
+	end column 1
+	begin column 2
+		use text
+		value Jane Doe
+	end column 2
 			`
-			begin column 1
-				use text
-				value John Doe
-			end column 1
-			begin column 2
-				use text
-				value Jane Doe
-			end column 2
-			`
-		- By making use of the reuse with labelled values, and reusing it by passing those values, less code was written
-		- *Note* that each value passed is matched according to the order passed.
-		- *Note* that the reuse components should be created before they are used.
+- By making use of the reuse with labelled values, and reusing it by passing those values, less code was written
+- *Note* that each value passed is matched according to the order passed.
+- *Note* that the reuse components should be created before they are used.
 
 ## repeat
 
@@ -203,22 +204,22 @@ The repeat component does not need its own label as it is not reused from a diff
 		*more components and content*
 	end repeat
 	`
-	This will create the inner content 10 times because:
-		- The start and end numbers are included in the range
-		- "by 1" means the range changes by increments of 1
-		- It is also possible to repeat from 10 to 1
+This will create the inner content 10 times because:
+	- The start and end numbers are included in the range
+	- "by 1" means the range changes by increments of 1
+	- It is also possible to repeat from 10 to 1
+
+The @label keeps the current value of the range and this can be used inside the repeat
 	
-	The @label keeps the current value of the range and this can be used inside the repeat
-	
-		`
-		begin repeat from 1 to 3 by 1 with @row
-			begin row @row
-				begin repeat from 1 to 2 by 1 with @col
-					begin col @col
-						use image
-						value auto
-					end col @col
-				end repeat
-			end row @row
-		end repeat
-		`
+	`
+	begin repeat from 1 to 3 by 1 with @row
+		begin row @row
+			begin repeat from 1 to 2 by 1 with @col
+				begin col @col
+					use image
+					value auto
+				end col @col
+			end repeat
+		end row @row
+	end repeat
+	`
