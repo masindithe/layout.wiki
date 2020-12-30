@@ -157,8 +157,8 @@ Note the difference between using a content type e.g. use image compared to usin
 
 ## reuse with value labels
 
-	- The #mycode is the label for your reuse component, but within itself, it can use value labels using the @symbol
-	- After the reuse label, you add "with" followed by as many value labels 
+- The #mycode is the label for your reuse component, but within itself, it can use value labels using the @symbol
+- After the reuse label, you add "with" followed by as many value labels 
 	
 		`
 		begin reuse #makename with @columnNo @myname @mysurname
