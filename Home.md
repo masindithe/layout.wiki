@@ -180,16 +180,16 @@ Note the difference between using a content type e.g. use image compared to usin
 		
 - The above code will replace "reuse #makename 1 John Doe" with
 
-	`
-	begin column 1
-		use text
-		value John Doe
-	end column 1
-	begin column 2
-		use text
-		value Jane Doe
-	end column 2
-	`
+		`
+		begin column 1
+			use text
+			value John Doe
+		end column 1
+		begin column 2
+			use text
+			value Jane Doe
+		end column 2
+		`
 - By making use of the reuse with labelled values, and reusing it by passing those values, less code was written
 - *Note* that each value passed is matched according to the order passed.
 - *Note* that the reuse components should be created before they are used.
